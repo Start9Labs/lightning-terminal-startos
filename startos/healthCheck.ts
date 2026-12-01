@@ -46,7 +46,12 @@ export type LitHealth = HealthCheckResult & {
  * unwritten, so on null there is nothing to probe.
  */
 export async function checkLit(rpcserver: string | null): Promise<LitHealth> {
-  if (!rpcserver) return { result: 'starting', waiting: true, message: 'LND' }
+  if (!rpcserver)
+    return {
+      result: 'starting',
+      waiting: true,
+      message: i18n('Waiting for LND to start'),
+    }
 
   const servers = await subServers()
   if (!servers)
