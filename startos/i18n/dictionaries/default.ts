@@ -15,6 +15,7 @@ const dict = {
   'Starting Lightning Terminal…': 16,
   'Connecting to LND…': 17,
   'Lightning Terminal hit a fatal error — restarting it: ${error}': 19,
+  'Waiting for LND to start': 33,
 
   // interfaces.ts
   'Web UI': 5,

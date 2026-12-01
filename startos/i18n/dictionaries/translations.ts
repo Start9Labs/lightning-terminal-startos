@@ -34,6 +34,7 @@ export default {
     30: 'Guardar y transferir Taproot Assets. Desactivarlo conserva sus datos.',
     31: 'Autopilot',
     32: 'El cliente de Autopilot, que se conecta al servidor de Autopilot de Lightning Labs.',
+    33: 'Esperando a que LND se inicie',
   } satisfies LangDict,
   de_DE: {
     0: 'Lightning Terminal wird gestartet...',
@@ -68,6 +69,7 @@ export default {
     30: 'Halten und Übertragen von Taproot Assets. Beim Abschalten bleiben die Daten erhalten.',
     31: 'Autopilot',
     32: 'Der Autopilot-Client, der sich mit dem Autopilot-Server von Lightning Labs verbindet.',
+    33: 'Warte auf den Start von LND',
   } satisfies LangDict,
   pl_PL: {
     0: 'Uruchamianie Lightning Terminal...',
@@ -102,6 +104,7 @@ export default {
     30: 'Przechowywanie i przesyłanie Taproot Assets. Wyłączenie pozostawia jego dane bez zmian.',
     31: 'Autopilot',
     32: 'Klient Autopilot, który łączy się z serwerem Autopilot firmy Lightning Labs.',
+    33: 'Oczekiwanie na uruchomienie LND',
   } satisfies LangDict,
   fr_FR: {
     0: 'Démarrage de Lightning Terminal...',
@@ -136,5 +139,6 @@ export default {
     30: 'Détention et transfert de Taproot Assets. Le désactiver conserve ses données.',
     31: 'Autopilot',
     32: 'Le client Autopilot, qui se connecte au serveur Autopilot de Lightning Labs.',
+    33: 'En attente du démarrage de LND',
   } satisfies LangDict,
 } as Record<string, LangDict>
