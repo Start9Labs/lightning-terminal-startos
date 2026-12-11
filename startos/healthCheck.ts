@@ -11,10 +11,10 @@ type SubServer = { running: boolean; error: string; custom_status: string }
  * attempts the LND connection, so it answers while the UI port is bound but
  * litd is not yet usable.
  */
-async function subServers() {
+async function subServers(signal: AbortSignal) {
   try {
     const res = await fetch(`http://127.0.0.1:${uiPort}/v1/status`, {
-      signal: AbortSignal.timeout(5_000),
+      signal: AbortSignal.any([signal, AbortSignal.timeout(5_000)]),
     })
     if (!res.ok) return null
     return (
@@ -45,7 +45,10 @@ export type LitHealth = HealthCheckResult & {
  * absent. litd falls back to its own `localhost:10009` default when the key is
  * unwritten, so on null there is nothing to probe.
  */
-export async function checkLit(rpcserver: string | null): Promise<LitHealth> {
+export async function checkLit(
+  rpcserver: string | null,
+  signal: AbortSignal,
+): Promise<LitHealth> {
   if (!rpcserver)
     return {
       result: 'starting',
@@ -53,7 +56,7 @@ export async function checkLit(rpcserver: string | null): Promise<LitHealth> {
       message: i18n('Waiting for LND to start'),
     }
 
-  const servers = await subServers()
+  const servers = await subServers(signal)
   if (!servers)
     return {
       result: 'failure',
