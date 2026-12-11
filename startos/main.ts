@@ -15,7 +15,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
   // assigned port survive a disable. While it is null we leave
   // remote.lnd.rpcserver unwritten rather than seed a fabricated address, and
   // the health check reports waiting on that same null. litd pins the mounted
-  // tls.cert, whose SANs cover LND's bridge IP.
+  // tls.cert, whose SANs cover LND's bridge address.
   const rpcserver = await sdk.host
     .getBridgeAddress(effects, {
       packageId: 'lnd',
@@ -41,7 +41,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
     { imageId: 'lightning-terminal' },
     sdk.Mounts.of()
       .mountVolume({
-        volumeId: 'main',
+        volume: sdk.volumes.main,
         subpath: null,
         mountpoint: litDir,
         readonly: false,
@@ -68,9 +68,11 @@ export const main = sdk.setupMain(async ({ effects }) => {
       display: i18n('Web Interface'),
       // Also litd's watchdog: a parked litd never exits, so nothing else
       // restarts it.
-      fn: async () => {
+      fn: async (signal) => {
         // setHealth spreads its result into the RPC; strip internal fields.
-        const { parked, ...health } = await checkLit(rpcserver)
+        const { parked, ...health } = await checkLit(rpcserver, signal)
+        // The SDK discards canceled results, not watchdog side effects.
+        if (signal.aborted) return health
         if (!parked) {
           sigtermSent = false
         } else if (Date.now() - lastKillAt >= KILL_COOLDOWN_MS) {
@@ -85,17 +87,11 @@ export const main = sdk.setupMain(async ({ effects }) => {
             ? ['sh', '-c', 'kill -9 $(pidof litd)']
             : ['sh', '-c', 'kill $(pidof litd)']
           sigtermSent = true
-          const res = await litSub
-            .exec(kill, { timeout: 10_000 })
-            .catch((e) => {
-              console.error(e)
-              return null
-            })
-          // exec reports failure via exitCode rather than throwing.
-          if (res && res.exitCode !== 0)
-            console.error(
-              `watchdog ${kill.join(' ')} exited ${String(res.exitCode)}: ${res.stderr.toString()}`,
-            )
+          try {
+            await litSub.execFail(kill, { timeout: 10_000, abort: signal })
+          } catch (error) {
+            if (!signal.aborted) console.error('litd watchdog:', error)
+          }
         }
         return health
       },
