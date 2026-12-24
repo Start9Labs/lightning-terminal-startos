@@ -14,7 +14,7 @@ export const manifest = setupManifest({
   images: {
     'lightning-terminal': {
       source: {
-        dockerTag: 'lightninglabs/lightning-terminal:v0.18.0',
+        dockerTag: 'lightninglabs/lightning-terminal:v0.18.1',
       },
       arch: ['aarch64', 'x86_64'],
       emulateMissing: false,

@@ -1,43 +1,23 @@
 import { VersionInfo, IMPOSSIBLE } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '0.18.0:0',
+  version: '0.18.1:0',
   releaseNotes: {
-    en_US: `Updated Lightning Terminal to 0.18.0, with Taproot Assets 0.9.0, Loop 0.36.2, Pool 0.7.4 and Faraday 0.2.21.
+    en_US: `Updated Lightning Terminal to 0.18.1, with Taproot Assets 0.9.2. Syncing with Taproot Assets universe servers uses less memory, requests to universe proof couriers are allowed more time before timing out, and an unknown LND channel type is handled gracefully.
 
-- Back up Lightning Terminal in StartOS before updating. Taproot Assets and Loop upgrade their databases, and StartOS blocks downgrades.
-- Taproot Assets upgrades its database on the first start after this update. Let it finish; on a large node it can take a few minutes.
-- Taproot Assets now verifies TLS certificates by default when connecting to universe servers, proof couriers and auth mailboxes.
+[Full release notes](https://github.com/lightninglabs/lightning-terminal/releases/tag/v0.18.1)`,
+    es_ES: `Lightning Terminal actualizado a 0.18.1, con Taproot Assets 0.9.2. La sincronización con los servidores de universo de Taproot Assets usa menos memoria, las solicitudes a los mensajeros de pruebas de universo disponen de más tiempo antes de agotarse y un tipo de canal de LND desconocido se gestiona correctamente.
 
-[Full release notes](https://github.com/lightninglabs/lightning-terminal/releases/tag/v0.18.0)`,
-    es_ES: `Lightning Terminal actualizado a 0.18.0, con Taproot Assets 0.9.0, Loop 0.36.2, Pool 0.7.4 y Faraday 0.2.21.
+[Notas de la versión completas](https://github.com/lightninglabs/lightning-terminal/releases/tag/v0.18.1)`,
+    de_DE: `Lightning Terminal auf 0.18.1 aktualisiert, mit Taproot Assets 0.9.2. Die Synchronisierung mit Universe-Servern von Taproot Assets benötigt weniger Arbeitsspeicher, Anfragen an Universe-Proof-Kuriere haben mehr Zeit bis zur Zeitüberschreitung, und ein unbekannter LND-Kanaltyp wird sauber behandelt.
 
-- Haga una copia de seguridad de Lightning Terminal en StartOS antes de actualizar. Taproot Assets y Loop actualizan sus bases de datos y StartOS impide volver a una versión anterior.
-- Taproot Assets actualiza su base de datos en el primer inicio tras esta actualización. Déjelo terminar; en un nodo grande puede tardar unos minutos.
-- Taproot Assets ahora verifica por defecto los certificados TLS de los servidores de universo, mensajeros de pruebas y buzones de autenticación a los que se conecta.
+[Vollständige Versionshinweise](https://github.com/lightninglabs/lightning-terminal/releases/tag/v0.18.1)`,
+    pl_PL: `Zaktualizowano Lightning Terminal do 0.18.1, z Taproot Assets 0.9.2. Synchronizacja z serwerami universe Taproot Assets zużywa mniej pamięci, żądania do kurierów dowodów universe mają więcej czasu przed przekroczeniem limitu, a nieznany typ kanału LND jest poprawnie obsługiwany.
 
-[Notas de la versión completas](https://github.com/lightninglabs/lightning-terminal/releases/tag/v0.18.0)`,
-    de_DE: `Lightning Terminal auf 0.18.0 aktualisiert, mit Taproot Assets 0.9.0, Loop 0.36.2, Pool 0.7.4 und Faraday 0.2.21.
+[Pełne informacje o wydaniu](https://github.com/lightninglabs/lightning-terminal/releases/tag/v0.18.1)`,
+    fr_FR: `Lightning Terminal mis à jour vers 0.18.1, avec Taproot Assets 0.9.2. La synchronisation avec les serveurs d’univers de Taproot Assets utilise moins de mémoire, les requêtes aux coursiers de preuves d’univers disposent de plus de temps avant expiration et un type de canal LND inconnu est géré correctement.
 
-- Erstellen Sie vor dem Update in StartOS eine Sicherung von Lightning Terminal. Taproot Assets und Loop aktualisieren ihre Datenbanken, und StartOS verhindert ein Downgrade.
-- Taproot Assets aktualisiert beim ersten Start nach diesem Update seine Datenbank. Lassen Sie den Vorgang abschließen; auf einem großen Knoten kann er einige Minuten dauern.
-- Taproot Assets prüft jetzt standardmäßig die TLS-Zertifikate der Universe-Server, Proof-Kuriere und Auth-Postfächer, mit denen es sich verbindet.
-
-[Vollständige Versionshinweise](https://github.com/lightninglabs/lightning-terminal/releases/tag/v0.18.0)`,
-    pl_PL: `Zaktualizowano Lightning Terminal do 0.18.0, z Taproot Assets 0.9.0, Loop 0.36.2, Pool 0.7.4 i Faraday 0.2.21.
-
-- Przed aktualizacją wykonaj w StartOS kopię zapasową Lightning Terminal. Taproot Assets i Loop aktualizują swoje bazy danych, a StartOS blokuje powrót do starszej wersji.
-- Taproot Assets aktualizuje swoją bazę danych przy pierwszym uruchomieniu po tej aktualizacji. Pozwól jej się zakończyć; na dużym węźle może to potrwać kilka minut.
-- Taproot Assets domyślnie weryfikuje teraz certyfikaty TLS serwerów universe, kurierów dowodów i skrzynek uwierzytelniania, z którymi się łączy.
-
-[Pełne informacje o wydaniu](https://github.com/lightninglabs/lightning-terminal/releases/tag/v0.18.0)`,
-    fr_FR: `Lightning Terminal mis à jour vers 0.18.0, avec Taproot Assets 0.9.0, Loop 0.36.2, Pool 0.7.4 et Faraday 0.2.21.
-
-- Sauvegardez Lightning Terminal dans StartOS avant la mise à jour. Taproot Assets et Loop mettent à jour leurs bases de données et StartOS bloque le retour à une version antérieure.
-- Taproot Assets met à jour sa base de données au premier démarrage après cette mise à jour. Laissez-la se terminer ; sur un nœud volumineux, cela peut prendre quelques minutes.
-- Taproot Assets vérifie désormais par défaut les certificats TLS des serveurs d’univers, coursiers de preuves et boîtes d’authentification auxquels il se connecte.
-
-[Notes de version complètes](https://github.com/lightninglabs/lightning-terminal/releases/tag/v0.18.0)`,
+[Notes de version complètes](https://github.com/lightninglabs/lightning-terminal/releases/tag/v0.18.1)`,
   },
   migrations: {
     // 0.18.0:0 data cannot return to 0.17.x. A later version that allows downgrades must spin this off as a historical node.
